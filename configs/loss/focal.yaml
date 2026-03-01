@@ -1,0 +1,5 @@
+# configs/loss/focal.yaml
+type: "focal"
+gamma: 2.0
+alpha: null    # if null, computed automatically from class frequencies
+reduction: "mean"

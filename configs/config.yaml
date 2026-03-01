@@ -1,0 +1,26 @@
+# configs/config.yaml
+# Root Hydra config — composes all sub-configs
+# Run training: python src/training/train.py
+# Override from CLI: python src/training/train.py training.lr=1e-4 model.dropout=0.4
+
+defaults:
+  - data: default
+  - model: efficientnet_b4
+  - training: default
+  - loss: focal
+  - _self_
+
+# MLflow
+mlflow:
+  tracking_uri: "http://localhost:5000"   # local MLflow server via Docker Compose
+  experiment_name: "dermascan-skin-lesion"
+  run_name: null                           # auto-generated if null
+
+# Paths
+paths:
+  data_dir: "data/processed"
+  output_dir: "outputs"
+  checkpoint_dir: "outputs/checkpoints"
+
+# Reproducibility
+seed: 42

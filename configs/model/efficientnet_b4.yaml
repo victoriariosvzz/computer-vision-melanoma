@@ -1,0 +1,9 @@
+# configs/model/efficientnet_b4.yaml
+backbone: "efficientnet_b4"
+pretrained: true
+num_classes: 7
+dropout: 0.3
+
+# Two-phase fine-tuning
+freeze_backbone_epochs: 5     # Phase 1: train head only
+head_lr_multiplier: 10.0      # Phase 1 head LR = base_lr * multiplier
