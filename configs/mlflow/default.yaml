@@ -1,0 +1,19 @@
+# configs/mlflow/default.yaml
+# MLflow configuration for experiment tracking
+
+tracking_uri: "${paths.output_dir}/mlruns"
+experiment_name: "dermascan-multimodal"
+run_name: null  # Auto-generated if null
+
+# Additional MLflow settings
+log_model: true
+log_params: true
+log_metrics: true
+log_artifacts: true
+
+# Tags for runs
+tags:
+  model_type: "multimodal"
+  fusion_type: "cross_attention"
+  dataset: "HAM10000+ISIC2020"
+  task: "skin_lesion_classification"

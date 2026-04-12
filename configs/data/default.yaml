@@ -18,3 +18,16 @@ class_names:
 # Stage 1 binary triage threshold (melanoma vs rest)
 # Tuned for high sensitivity — lower threshold = higher recall
 melanoma_threshold: 0.35
+
+# Text data (synthetic clinical notes)
+text:
+  tokenizer_name: "emilyalsentzer/Bio_ClinicalBERT"
+  max_token_len: 128      # (B, 128) input shape — notes are ~100-150 tokens
+  truncation: true
+  padding: "max_length"
+
+# Metadata features
+metadata:
+  features: ["age", "sex", "localization"]
+  age_bins: [0, 20, 40, 60, 80, 100]  # Age binning for better generalization
+  categorical_features: ["sex", "localization"]

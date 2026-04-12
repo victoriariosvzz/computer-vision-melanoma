@@ -1,0 +1,74 @@
+# configs/train.yaml
+# Main training configuration for multimodal dermascan
+# This config is used by the train.py script and defines the overall training setup
+
+# PyTorch Lightning trainer
+trainer:
+  max_epochs: 50
+  accelerator: "auto"  # auto, gpu, cpu
+  devices: 1
+  strategy: "auto"
+  precision: "16-mixed"  # 16-mixed, 32, bf16-mixed
+  gradient_clip_val: 1.0
+  accumulate_grad_batches: 2
+  enable_checkpointing: true
+  enable_progress_bar: true
+  enable_model_summary: true
+  log_every_n_steps: 10
+
+# Optimizer
+optimizer:
+  name: "adamw"
+  lr: 1e-4
+  weight_decay: 1e-4
+  betas: [0.9, 0.999]
+
+# Learning rate scheduler
+scheduler:
+  name: "cosine"
+  warmup_steps: 1000
+  T_max: 50000
+
+# Early stopping
+early_stopping:
+  monitor: "val/auroc"   # Lightning slash convention — matches MulticlassAUROC log key
+  patience: 10
+  mode: "max"
+
+# Model checkpointing
+checkpoint:
+  monitor: "val/auroc"
+  mode: "max"
+  save_top_k: 3
+  filename: "{epoch}-{val_auroc:.3f}"
+
+# Logging
+logging:
+  log_model: true
+  log_config: true
+  log_code: true
+
+# Weights & Biases
+wandb:
+  project: "dermascan-multimodal"
+  entity: null  # Set your wandb entity/username
+  name: null    # Auto-generated if null
+  offline: false
+
+# Multimodal architecture — embedding_dim must be identical across VisionEncoder,
+# TextEncoder, MetadataEncoder, and CrossAttentionFusion. Reference via
+# ${train.embedding_dim} in any config that needs it.
+embedding_dim: 512
+
+# Loss function
+loss:
+  name: "cross_entropy"
+  label_smoothing: 0.1      # regularises overconfident softmax
+  use_class_weights: true   # load from data/processed/class_weights.json
+
+# Optuna hyperparameter optimization
+optuna:
+  direction: "maximize"
+  n_trials: 50
+  timeout: 3600  # 1 hour
+  study_name: "dermascan_hpo"

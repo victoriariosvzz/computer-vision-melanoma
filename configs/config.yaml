@@ -5,14 +5,20 @@
 
 defaults:
   - data: default
-  - model: efficientnet_b4
+  - model: efficientnet_b3
   - training: default
   - loss: focal
+  - mlflow: default
+  - train: default
   - _self_
 
 # MLflow
+# By default we log to a local filesystem store under the output directory.
+# This avoids needing a running MLflow server during development.  To use a
+# remote server (e.g. Docker / ECS / GCP), override this value from the CLI
+# or with an environment-specific config file.
 mlflow:
-  tracking_uri: "http://localhost:5000"   # local MLflow server via Docker Compose
+  tracking_uri: "${paths.output_dir}/mlruns"
   experiment_name: "dermascan-skin-lesion"
   run_name: null                           # auto-generated if null
 
@@ -24,3 +30,22 @@ paths:
 
 # Reproducibility
 seed: 42
+
+# Multimodal fusion
+fusion:
+  type: "cross_attention"  # Options: cross_attention, concat, early_fusion
+  num_heads: 8
+  num_layers: 2
+  dropout: 0.1
+
+# Text encoder (BioClinicalBERT)
+text:
+  model_name: "emilyalsentzer/Bio_ClinicalBERT"
+  max_length: 512
+  hidden_size: 768
+
+# Metadata encoder
+metadata:
+  input_dim: 3  # age, sex, localization (one-hot)
+  hidden_dim: 128
+  output_dim: 64

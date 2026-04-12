@@ -20,3 +20,16 @@ use_amp: true
 # Logging
 log_interval: 50              # log every N batches
 val_interval: 1               # validate every N epochs
+
+# PyTorch Lightning specific
+accelerator: "auto"
+devices: 1
+precision: "16-mixed"
+accumulate_grad_batches: 1
+
+# MLflow logging
+mlflow_log_interval: 1        # log to MLflow every N epochs
+mlflow_log_model: true
+
+# Weights & Biases
+wandb_log_interval: 10        # log to wandb every N batches
