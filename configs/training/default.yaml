@@ -1,0 +1,35 @@
+# configs/training/default.yaml
+epochs: 50
+lr: 3.0e-4
+weight_decay: 1.0e-4
+grad_clip_norm: 1.0
+
+# Cosine annealing with warmup
+scheduler: "cosine_annealing"
+warmup_epochs: 5
+eta_min: 1.0e-6
+
+# Early stopping
+early_stopping_patience: 10
+early_stopping_metric: "val_auc_weighted"
+early_stopping_mode: "max"
+
+# Mixed precision
+use_amp: true
+
+# Logging
+log_interval: 50              # log every N batches
+val_interval: 1               # validate every N epochs
+
+# PyTorch Lightning specific
+accelerator: "auto"
+devices: 1
+precision: "16-mixed"
+accumulate_grad_batches: 1
+
+# MLflow logging
+mlflow_log_interval: 1        # log to MLflow every N epochs
+mlflow_log_model: true
+
+# Weights & Biases
+wandb_log_interval: 10        # log to wandb every N batches

@@ -1,0 +1,33 @@
+# configs/data/default.yaml
+img_size: 224
+batch_size: 32
+num_workers: 4
+val_split: 0.15
+test_split: 0.15
+
+# Class names in label order (index 0–6)
+class_names:
+  - melanoma          # 0  ← primary clinical target
+  - melanocytic_nv    # 1  ← majority class (~67%)
+  - basal_cell_ca     # 2
+  - benign_keratosis  # 3
+  - actinic_keratosis # 4
+  - vascular_lesion   # 5
+  - dermatofibroma    # 6
+
+# Stage 1 binary triage threshold (melanoma vs rest)
+# Tuned for high sensitivity — lower threshold = higher recall
+melanoma_threshold: 0.35
+
+# Text data (synthetic clinical notes)
+text:
+  tokenizer_name: "emilyalsentzer/Bio_ClinicalBERT"
+  max_token_len: 128      # (B, 128) input shape — notes are ~100-150 tokens
+  truncation: true
+  padding: "max_length"
+
+# Metadata features
+metadata:
+  features: ["age", "sex", "localization"]
+  age_bins: [0, 20, 40, 60, 80, 100]  # Age binning for better generalization
+  categorical_features: ["sex", "localization"]

@@ -1,0 +1,34 @@
+# configs/model/efficientnet_b3.yaml
+# Multimodal EfficientNet-B3 configuration
+# Vision encoder for dermoscopy images
+
+backbone: "efficientnet_b3"
+pretrained: true
+num_classes: 7  # 7-class HAM10000+ISIC2020 unified label map
+dropout: 0.3
+
+# Vision encoder output
+vision_output_dim: 1536  # EfficientNet-B3 feature dim (B0=1280, B3=1536, B4=1792)
+
+# Two-phase fine-tuning
+freeze_backbone_epochs: 5     # Phase 1: train head only
+head_lr_multiplier: 10.0      # Phase 1 head LR = base_lr * multiplier
+
+# Multimodal fusion parameters
+fusion:
+  type: "cross_attention"
+  num_heads: 8
+  num_layers: 2
+  dropout: 0.1
+
+# Text encoder (BioClinicalBERT)
+text:
+  model_name: "emilyalsentzer/Bio_ClinicalBERT"
+  max_length: 512
+  hidden_size: 768
+
+# Metadata encoder
+metadata:
+  input_dim: 3  # age, sex, localization (one-hot encoded)
+  hidden_dim: 128
+  output_dim: 64
